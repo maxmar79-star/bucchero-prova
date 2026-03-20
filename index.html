@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bucchero Etrusco AR</title>
+    
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+
+    <style>
+        :root {
+            --orange: #e67e22;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #121212;
+            color: white;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        header {
+            padding: 15px;
+            text-align: center;
+            background: #1f1f1f;
+            border-bottom: 2px solid var(--orange);
+        }
+
+        h1 { margin: 0; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* Contenitore 3D */
+        model-viewer {
+            flex: 1;
+            width: 100%;
+            background-color: #1a1a1a;
+            --poster-color: transparent;
+        }
+
+        /* Pulsante AR ottimizzato per Pixel/Android */
+        #ar-button {
+            background-color: var(--orange);
+            border-radius: 50px;
+            border: none;
+            padding: 15px 30px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 100;
+        }
+
+        #ar-button:active {
+            background-color: #d35400;
+            transform: translateX(-50%) scale(0.95);
+        }
+
+        /* Testo di aiuto */
+        .info-box {
+            position: absolute;
+            top: 80px;
+            width: 100%;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .info-text {
+            background: rgba(0,0,0,0.6);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        /* Nasconde il tasto quando AR è attiva */
+        model-viewer[ar-status="session-started"] #ar-button {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Bucchero Etrusco</h1>
+    </header>
+
+    <div class="info-box">
+        <span class="info-text">Ruota il vaso con le dita</span>
+    </div>
+
+    <model-viewer 
+        src="etruscanbuccherkotyle.glb" 
+        ar 
+        ar-modes="scene-viewer webxr quick-look" 
+        ar-placement="floor"
+        camera-controls 
+        touch-action="pan-y"
+        shadow-intensity="1.5" 
+        shadow-softness="1"
+        auto-rotate
+        alt="Reperto Etrusco - Bucchero">
+        
+        <button slot="ar-button" id="ar-button">
+            <span>🔍 VISUALIZZA IN AR</span>
+        </button>
+
+    </model-viewer>
+
+    <footer style="padding: 15px; text-align: center; font-size: 0.75rem; color: #777;">
+        Se il tasto non risponde, usa Google Chrome e aggiorna i "Google Play Services for AR".
+    </footer>
+
+</body>
+</html>
